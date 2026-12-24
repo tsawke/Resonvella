@@ -13,3 +13,6 @@ test-results/
 *.pdb
 *.tsbuildinfo
 /apps/desktop/src-tauri/gen/
+
+/.impeccable/
+/AGENTS.md
