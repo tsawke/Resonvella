@@ -1,3 +1,5 @@
+[English](README.en.md)
+
 # Resonvella
 
 Windows 优先的本地声音工作室，整合人声美化、伴奏混音及后续虚拟声卡与变声能力。当前开发预览优先直播与唱歌场景，使用 MIT 许可证。
