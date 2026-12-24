@@ -1,0 +1,188 @@
+{
+  "upstream": "https://github.com/3godzinyL/Virtual-Soundboard-Audio-Windows-Mixer",
+  "commit": "4ec7e53c0ac37291187d92f3d75bf88af469895c",
+  "license": "MIT",
+  "scope": "PortCls virtual render/capture cable fork; not installed, loaded or qualified",
+  "changes": [
+    "Product identity, endpoint names, device ID, private property GUID, INF version/date",
+    "Portable tests use UTF-8 compilation",
+    "Original kernel-only stdint.h compatibility header supplied separately"
+  ],
+  "files": [
+    {
+      "source": "driver\\src\\adapter.cpp",
+      "target": "driver\\src\\adapter.cpp",
+      "source_sha256": "7d2a33613ab3848b9ce77ce3cb6537a964a8923dab70058535b76637839043d2"
+    },
+    {
+      "source": "driver\\src\\adapter.h",
+      "target": "driver\\src\\adapter.h",
+      "source_sha256": "ff8910abee7b952c563b6bad93f195f0025d0e6ed12ccb2fc224431d83ac5edd"
+    },
+    {
+      "source": "driver\\src\\audio_clock.cpp",
+      "target": "driver\\src\\audio_clock.cpp",
+      "source_sha256": "41e197389245b0f7ef18202b360ac4f498c11da10482258e11ea61eaf23b03c8"
+    },
+    {
+      "source": "driver\\src\\audio_clock.h",
+      "target": "driver\\src\\audio_clock.h",
+      "source_sha256": "c45da065bde40a11eaed82015ec702aa1ac3b91b3701364865d92ae7ffd742c4"
+    },
+    {
+      "source": "driver\\src\\common.h",
+      "target": "driver\\src\\common.h",
+      "source_sha256": "9a8a2d9a442f8e42f20687b9500e47e917d527e925371d1d6333cb52720c592d"
+    },
+    {
+      "source": "driver\\src\\driver.cpp",
+      "target": "driver\\src\\driver.cpp",
+      "source_sha256": "b0312b3c4bb66a4b3f525ddf6f37eceb5e9d9b6e680cf07969d242355df7b2a2"
+    },
+    {
+      "source": "driver\\src\\endpoint_descriptors.cpp",
+      "target": "driver\\src\\endpoint_descriptors.cpp",
+      "source_sha256": "a78b48f5dba0abc3b5e09165bf522748d0e2f5c794e847b2e1104158cc4ec657"
+    },
+    {
+      "source": "driver\\src\\endpoint_descriptors.h",
+      "target": "driver\\src\\endpoint_descriptors.h",
+      "source_sha256": "af09c724317825177eacef658816805162f1a34eef2a98d67348e87d95c1bbb8"
+    },
+    {
+      "source": "driver\\src\\format.cpp",
+      "target": "driver\\src\\format.cpp",
+      "source_sha256": "ee9330969eea2cc5dc9015666fc530ec089d17f0b08ff19cbde2a6fcd3319a77"
+    },
+    {
+      "source": "driver\\src\\format.h",
+      "target": "driver\\src\\format.h",
+      "source_sha256": "902dce4bd7c6a7b0cc2f3c813f1d2639c1fa897f3ae266256a0ab94b48aac0a0"
+    },
+    {
+      "source": "driver\\src\\guids.cpp",
+      "target": "driver\\src\\guids.cpp",
+      "source_sha256": "d876ca4c171926f0d4102b866be6586e9f3ae1a8952d1999eccfa6d14c7ffb5d"
+    },
+    {
+      "source": "driver\\src\\master_clock.cpp",
+      "target": "driver\\src\\master_clock.cpp",
+      "source_sha256": "b66fb50a95bbb79bd2a193defe2b15b904fe1a1c5daecac38112624ea1c0876d"
+    },
+    {
+      "source": "driver\\src\\master_clock.h",
+      "target": "driver\\src\\master_clock.h",
+      "source_sha256": "bd0d6ffe279a2d240abb13ffd1687829978936fa6ecb8ffa224f117445c174e2"
+    },
+    {
+      "source": "driver\\src\\miniport_topology.cpp",
+      "target": "driver\\src\\miniport_topology.cpp",
+      "source_sha256": "420a5f2eabfcb93589e0e45e052c0c2e3d4ead839511a63c2670682aa3e01bd3"
+    },
+    {
+      "source": "driver\\src\\miniport_topology.h",
+      "target": "driver\\src\\miniport_topology.h",
+      "source_sha256": "05166806b4353466ff7c1aecd59ca19bce3c8637ab3470365b4d5d7941ba21b7"
+    },
+    {
+      "source": "driver\\src\\miniport_wave_rt.cpp",
+      "target": "driver\\src\\miniport_wave_rt.cpp",
+      "source_sha256": "b39c2214d40f834fdd7c444253012b0d672f5bca32a422606999c57a658f7554"
+    },
+    {
+      "source": "driver\\src\\miniport_wave_rt.h",
+      "target": "driver\\src\\miniport_wave_rt.h",
+      "source_sha256": "4b96e5af1b2f79df355cf2122dfdc890e64f993a0c08f8e5c9db1059f14307ca"
+    },
+    {
+      "source": "driver\\src\\miniport_wave_rt_stream.cpp",
+      "target": "driver\\src\\miniport_wave_rt_stream.cpp",
+      "source_sha256": "055fce47c6e16fbee4020e0a9dcbbfbe231ac1f077ae72da2f76c9640e1c5e3e"
+    },
+    {
+      "source": "driver\\src\\miniport_wave_rt_stream.h",
+      "target": "driver\\src\\miniport_wave_rt_stream.h",
+      "source_sha256": "84b767a5b63b02b3c4d96ce548d099bcf54d5cbf2f70c64ab2b925aa3c3b5e99"
+    },
+    {
+      "source": "driver\\src\\new_delete.cpp",
+      "target": "driver\\src\\new_delete.cpp",
+      "source_sha256": "b150b82d606fb496e07f07774dfd78027b2064120481926e7a290be7418519c2"
+    },
+    {
+      "source": "driver\\src\\power_management.cpp",
+      "target": "driver\\src\\power_management.cpp",
+      "source_sha256": "77925fad05956aa8cc5d872b920b18302e168e292e3d9ad764bdd038dfcc451e"
+    },
+    {
+      "source": "driver\\src\\power_management.h",
+      "target": "driver\\src\\power_management.h",
+      "source_sha256": "0538cfc5eaf9b041bc84a41202372c5f1d8ec97db21b01d35693977ee5f6970f"
+    },
+    {
+      "source": "driver\\src\\property_handlers.cpp",
+      "target": "driver\\src\\property_handlers.cpp",
+      "source_sha256": "ac72a8caa1110df4c4789643b9d10a1093b48e64ec5b88b6ef83e2064c7f5f41"
+    },
+    {
+      "source": "driver\\src\\property_handlers.h",
+      "target": "driver\\src\\property_handlers.h",
+      "source_sha256": "0049d880988c696ce1f57f04da076be164756456350c1876278235eaa481f6cc"
+    },
+    {
+      "source": "driver\\src\\virtual_cable.cpp",
+      "target": "driver\\src\\virtual_cable.cpp",
+      "source_sha256": "311abed8432e0cd114443182c12f8933594bc62b97ec1ed767528c7960297da4"
+    },
+    {
+      "source": "driver\\src\\virtual_cable.h",
+      "target": "driver\\src\\virtual_cable.h",
+      "source_sha256": "eead0dd00db23ee8f53fedfc7bcf78b209315ffd802ac58a11ab33c25f961665"
+    },
+    {
+      "source": "driver\\include\\micdeck_vad_public.h",
+      "target": "driver\\include\\resonvella_vad_public.h",
+      "source_sha256": "1568858c3079adaa1580b3eb41c5843d72ffeb59c99af582999cb31f633e858c"
+    },
+    {
+      "source": "shared\\micdeck_audio_core.cpp",
+      "target": "shared\\resonvella_audio_core.cpp",
+      "source_sha256": "4ef56096c5b1fa02872d6bf6449963b458c16084284bffa588491503f77493f6"
+    },
+    {
+      "source": "shared\\micdeck_audio_core.h",
+      "target": "shared\\resonvella_audio_core.h",
+      "source_sha256": "0382695540ab3fbf9ac90553c4ea7d06cb07bb76c233c24ba5725b63a8909114"
+    },
+    {
+      "source": "shared\\micdeck_cable_pipeline.cpp",
+      "target": "shared\\resonvella_cable_pipeline.cpp",
+      "source_sha256": "bb175281bcac05fe44e63cbcad60876c2d80bd144ef817dde4653f5e786499c8"
+    },
+    {
+      "source": "shared\\micdeck_cable_pipeline.h",
+      "target": "shared\\resonvella_cable_pipeline.h",
+      "source_sha256": "41f5e1075e9f8816ef5079911850f1b4edb6b95dc7198ba599674fe1a4e7c499"
+    },
+    {
+      "source": "package\\MicDeckVad.inf",
+      "target": "package\\ResonvellaVad.inf",
+      "source_sha256": "37ebae59f2a85cd838f16ae457db6851197ac115241d3e2a8447b16e1578920a"
+    },
+    {
+      "source": "tests\\CMakeLists.txt",
+      "target": "tests\\CMakeLists.txt",
+      "source_sha256": "e453a1f67574f22b9c4ea1175d0af4f82a52be1ec74c27f955f5ca30949cde52"
+    },
+    {
+      "source": "tests\\core_tests.cpp",
+      "target": "tests\\core_tests.cpp",
+      "source_sha256": "970cafb010ae1119a31a68fb8d35a615d40bf4c48eac6d3dd7efa02a5d9d6571"
+    },
+    {
+      "source": "tests\\pipeline_tests.cpp",
+      "target": "tests\\pipeline_tests.cpp",
+      "source_sha256": "54278b3dcc5894c45b3157f2a52bef65a10163cff9083aa567b41ea4490122c3"
+    }
+  ]
+}

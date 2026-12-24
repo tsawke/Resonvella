@@ -1,0 +1,100 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=MEDIA
+ClassGuid={4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider=%ProviderName%
+DriverVer=11/15/2026,0.3.0.0
+CatalogFile=ResonvellaVad.cat
+PnpLockdown=1
+
+[Manufacturer]
+%ProviderName%=Resonvella,NTamd64.10.0
+
+[Resonvella.NTamd64.10.0]
+%ResonvellaVad.DeviceDesc%=ResonvellaVad_Install,ROOT\RESONVELLAVAD
+
+[SourceDisksFiles]
+ResonvellaVad.sys=1
+[SourceDisksNames]
+1=%DiskName%,,,
+[DestinationDirs]
+DefaultDestDir=13
+ResonvellaVad.CopyFiles=13
+
+[ResonvellaVad_Install.NT]
+CopyFiles=ResonvellaVad.CopyFiles
+[ResonvellaVad.CopyFiles]
+ResonvellaVad.sys
+
+[ResonvellaVad_Install.NT.Services]
+AddService=ResonvellaVad,0x00000002,ResonvellaVad_Service
+[ResonvellaVad_Service]
+DisplayName=%ResonvellaVad.ServiceDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\ResonvellaVad.sys
+LoadOrderGroup=AudioGroup
+
+[ResonvellaVad_Install.NT.HW]
+AddReg=ResonvellaVad.Hardware.AddReg
+[ResonvellaVad.Hardware.AddReg]
+HKR,,FriendlyName,0x00000000,%ResonvellaVad.DeviceDesc%
+HKR,,DriverVersion,0x00000000,"0.3.0"
+HKR,,DriverAbi,0x00010001,3
+HKR,,DefaultLatencyMode,0x00010001,1
+
+; The reference strings must match the names passed to PcRegisterSubdevice in
+; adapter.cpp. Registering on GLOBAL instead attaches the interfaces to the device
+; rather than to the subdevices, and Windows then builds no audio endpoint at all.
+[ResonvellaVad_Install.NT.Interfaces]
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_RenderWave%,ResonvellaVad.RenderWave.Interface
+AddInterface=%KSCATEGORY_REALTIME%,%KSNAME_RenderWave%,ResonvellaVad.RenderWave.Interface
+AddInterface=%KSCATEGORY_RENDER%,%KSNAME_RenderWave%,ResonvellaVad.RenderWave.Interface
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_RenderTopology%,ResonvellaVad.RenderTopology.Interface
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_RenderTopology%,ResonvellaVad.RenderTopology.Interface
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_CaptureWave%,ResonvellaVad.CaptureWave.Interface
+AddInterface=%KSCATEGORY_REALTIME%,%KSNAME_CaptureWave%,ResonvellaVad.CaptureWave.Interface
+AddInterface=%KSCATEGORY_CAPTURE%,%KSNAME_CaptureWave%,ResonvellaVad.CaptureWave.Interface
+AddInterface=%KSCATEGORY_AUDIO%,%KSNAME_CaptureTopology%,ResonvellaVad.CaptureTopology.Interface
+AddInterface=%KSCATEGORY_TOPOLOGY%,%KSNAME_CaptureTopology%,ResonvellaVad.CaptureTopology.Interface
+
+[ResonvellaVad.RenderWave.Interface]
+AddReg=ResonvellaVad.RenderWave.AddReg
+[ResonvellaVad.RenderTopology.Interface]
+AddReg=ResonvellaVad.RenderTopology.AddReg
+[ResonvellaVad.CaptureWave.Interface]
+AddReg=ResonvellaVad.CaptureWave.AddReg
+[ResonvellaVad.CaptureTopology.Interface]
+AddReg=ResonvellaVad.CaptureTopology.AddReg
+
+[ResonvellaVad.RenderWave.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%ResonvellaVad.RenderName%
+[ResonvellaVad.RenderTopology.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%ResonvellaVad.RenderName%
+[ResonvellaVad.CaptureWave.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%ResonvellaVad.CaptureName%
+[ResonvellaVad.CaptureTopology.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%ResonvellaVad.CaptureName%
+
+[Strings]
+ProviderName="Resonvella Project"
+DiskName="Resonvella Virtual Audio Driver installation media"
+ResonvellaVad.DeviceDesc="Resonvella Virtual Audio Cable"
+ResonvellaVad.ServiceDesc="Resonvella Virtual Audio Driver"
+ResonvellaVad.RenderName="Resonvella Input"
+ResonvellaVad.CaptureName="Resonvella Microphone"
+KSNAME_RenderWave="ResonvellaRenderWave"
+KSNAME_RenderTopology="ResonvellaRenderTopology"
+KSNAME_CaptureWave="ResonvellaCaptureWave"
+KSNAME_CaptureTopology="ResonvellaCaptureTopology"
+Proxy.CLSID="{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_AUDIO="{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_RENDER="{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE="{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_TOPOLOGY="{DDA54A40-1E4C-11D1-A050-405705C10000}"
+KSCATEGORY_REALTIME="{EB115FFC-10C8-4964-831D-6DCB02E6F23F}"

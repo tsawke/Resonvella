@@ -1,0 +1,15 @@
+/references/
+/work/
+/build/
+/dist/
+node_modules/
+target/
+.vite/
+playwright-report/
+test-results/
+/apps/desktop/dist/
+/apps/desktop/src-tauri/binaries/*.exe
+*.user
+*.pdb
+*.tsbuildinfo
+/apps/desktop/src-tauri/gen/

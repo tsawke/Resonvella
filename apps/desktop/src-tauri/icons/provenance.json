@@ -1,0 +1,7 @@
+{
+  "origin": "Original Resonvella vector geometry and deterministic System.Drawing rendering, created in this workspace on 2026-11-15.",
+  "vector_source": "icon.svg",
+  "raster_and_ico_generator": "../../../../scripts/make-icon.ps1",
+  "license": "MIT",
+  "ai_image_generation": false
+}

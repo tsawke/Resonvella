@@ -1,0 +1,41 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+const root=path.resolve(import.meta.dirname,'..');
+const require=createRequire(path.join(root,'apps/desktop/package.json'));
+const {chromium,expect}=require('@playwright/test');
+let browser;
+for(let i=0;i<25;i++){try{browser=await chromium.connectOverCDP('http://127.0.0.1:9338');break;}catch{await new Promise(r=>setTimeout(r,300));}}
+if(!browser)throw new Error('Desktop connection unavailable');
+try{
+ const page=browser.contexts().flatMap(c=>c.pages())[0];await page.waitForURL(/tauri(?:\.localhost|:\/\/)/,{timeout:15000});
+ await page.getByRole('combobox',{name:'Language',exact:true}).selectOption('en');
+ await page.getByText('Native engine connected',{exact:true}).waitFor();
+ const invoke=(method,params={})=>page.evaluate(({method,params})=>window.__TAURI_INTERNALS__.invoke('engine_request',{method,params}),{method,params});
+ await invoke('stop');
+ const devices=await invoke('devices');
+ const original=JSON.parse(fs.readFileSync(path.join(root,'work/verification/phase4/devices-before-install.json'),'utf8').replace(/^\uFEFF/,''));
+ const source=devices.find(d=>d.id===original.find(d=>d.direction==='capture'&&d.is_default).id);
+ const monitor=devices.find(d=>d.id===original.find(d=>d.direction==='render'&&d.is_default).id);
+ const feed=devices.find(d=>d.name.startsWith('CABLE Input')&&d.virtual_peer_id);
+ if(!source||!monitor||!feed)throw new Error('Expected installed route missing');
+ await page.getByRole('button',{name:'Studio',exact:true}).click();
+ await page.getByRole('combobox',{name:'Microphone input',exact:true}).selectOption(source.id);
+ await page.getByRole('combobox',{name:'Monitor output',exact:true}).selectOption(monitor.id);
+ await page.getByRole('combobox',{name:'Virtual microphone output',exact:true}).selectOption(feed.id);
+ await invoke('parameters',{muted:true,monitor:false,broadcast_enabled:false,broadcast_music:false,pitch_enabled:false,noise_suppression:true,noise_suppress_db:-10,warmth_db:2.5,presence_db:1.5,air_db:1,reverb:.07});
+ await expect(page.getByRole('switch',{name:/Noise suppression/})).toBeChecked();
+ await expect(page.getByRole('combobox',{name:'Noise suppression amount',exact:true})).toHaveValue('-10');
+ await page.getByRole('button',{name:'Save settings',exact:true}).click();
+ await page.reload();
+ await page.getByText('Native engine connected',{exact:true}).waitFor();
+ await expect(page.getByRole('combobox',{name:'Virtual microphone output',exact:true})).toHaveValue(feed.id);
+ await expect(page.getByRole('combobox',{name:'Microphone input',exact:true})).toHaveValue(source.id);
+ await expect(page.getByRole('switch',{name:'Broadcast send',exact:true})).not.toBeChecked();
+ await expect(page.getByRole('switch',{name:'Broadcast send',exact:true})).toBeEnabled();
+ await page.evaluate(()=>scrollTo(0,0));
+ await page.screenshot({path:path.join(root,'work/verification/phase4/resonvella-cable-ready.png'),fullPage:false});
+ const status=await invoke('status');
+ fs.writeFileSync(path.join(root,'work/verification/phase4/desktop-cable-report.json'),JSON.stringify({ok:true,configured:{capture:source,monitor,broadcast:feed},defaults:devices.filter(d=>d.is_default),status,scope:'Actual desktop route selected, saved and reloaded. Audio remains stopped; voice muted, monitor and broadcast off.'},null,2));
+ console.log('PASS: physical microphone and CABLE input saved; English, stopped/muted defaults preserved.');
+}finally{await browser.close();}
